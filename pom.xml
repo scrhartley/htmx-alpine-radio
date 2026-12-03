@@ -52,7 +52,7 @@
 		<dependency>
 			<groupId>org.webjars.npm</groupId>
 			<artifactId>alpinejs__csp</artifactId>
-			<version>3.17.5</version>
+			<version>3.17.6</version>
 			<scope>runtime</scope>
 			<!-- We use pre-bundled assets, so we don't need dependencies -->
 			<exclusions>
