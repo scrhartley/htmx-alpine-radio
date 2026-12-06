@@ -6,7 +6,6 @@ import static freemarker.core.CustomAttribute.*;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.security.SecureRandom;
-import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
@@ -27,11 +26,11 @@ import freemarker.core.CustomAttribute;
 import freemarker.core.Environment;
 import freemarker.core.MarkupOutputFormat;
 import freemarker.core.OutputFormat;
+import freemarker.core.StringArraySequence;
 import freemarker.ext.jakarta.servlet.FreemarkerServlet;
 import freemarker.ext.jakarta.servlet.HttpRequestHashModel;
 import freemarker.ext.util.WrapperTemplateModel;
 import freemarker.template.SimpleScalar;
-import freemarker.template.SimpleSequence;
 import freemarker.template.TemplateBooleanModel;
 import freemarker.template.TemplateDirectiveBody;
 import freemarker.template.TemplateDirectiveModel;
@@ -58,7 +57,7 @@ public class FreemarkerConfig {
             variables.put("isHtmxRequest", new HtmxRequestCheckMethodModel());
             variables.put("RenderOnce", new RenderOnceDirective());
             variables.put("nonce", new CspNonceMethodModel());
-            variables.put("imageHosts", new SimpleSequence(Arrays.asList(AlbumService.IMAGE_HOST)));
+            variables.put("imageHosts", new StringArraySequence(new String[] { AlbumService.IMAGE_HOST }));
         };
     }
 
