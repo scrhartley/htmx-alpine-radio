@@ -9,18 +9,13 @@
         -->
         <#if !isHtmxRequest()>
             <meta charset="UTF-8">
-            <meta http-equiv="Content-Security-Policy" content="<#rt>
-                default-src 'self';<#t>
-                script-src 'strict-dynamic' 'nonce-${nonce()}';<#t>
-                style-src 'nonce-${nonce()}'; style-src-elem 'nonce-${nonce()}';<#t><#-- Include both, else browsers get confused -->
-                img-src 'self'<#list imageHosts as host> ${host}</#list>;"><#lt>
             <meta name="viewport" content="width=device-width">
             <link rel="shortcut icon" href="<@spring.url '/icon-48x48.png'/>">
             <#-- -->
-            <style nonce="${nonce()}">.flex { display: none; }</style><#-- Critical styles to avoid FOUC -->
+            <style nonce="${nonce}">.flex { display: none; }</style><#-- Critical styles to avoid FOUC -->
             <@AsyncStylesheet href=springUrl('/main.output.css') />
             <#-- -->
-            <meta name="htmx-config" content='{"inlineScriptNonce":"${nonce()}", "inlineStyleNonce":"${nonce()}"}'>
+            <meta name="htmx-config" content='{"inlineScriptNonce":"${nonce}", "inlineStyleNonce":"${nonce}"}'>
             <@Script src="${springUrl('/webjars/htmx.org/dist/htmx.min.js')}"></@Script>
             <@Script src="${springUrl('/webjars/htmx-ext-head-support/dist/head-support.min.js')}"></@Script>
             <@Script type="module"><#-- Use module to defer loading (non-inline are auto-deferred by macro) -->
@@ -131,7 +126,7 @@
         sometimes conflict with resource priorities in ways that aren't helpful for loading CSS in a non-blocking way"
     -->
     <link rel="stylesheet" href="${href}" media="print" <#rt>
-        <#if !isHtmxRequest()>nonce="${nonce()}" </#if><#t>
+        <#if !isHtmxRequest()>nonce="${nonce}" </#if><#t>
     /><#lt>
     <#--
         Use a separate script tag, instead of a self-modifying onload attribute,
@@ -144,14 +139,14 @@
     </@Script><#lt>
     <noscript><#rt>
         <link rel="stylesheet" href="${href}" <#t>
-            <#if !isHtmxRequest()>nonce="${nonce()}" </#if><#t>
+            <#if !isHtmxRequest()>nonce="${nonce}" </#if><#t>
         /><#t>
     </noscript><#lt>
 </#macro>
 
 <#macro Script src="" multiline=true attrs...>
     <script<#rt>
-        <#if !isHtmxRequest()> nonce="${nonce()}"</#if><#t>
+        <#if !isHtmxRequest()> nonce="${nonce}"</#if><#t>
         <#if src?has_content> defer src="${src}"</#if><#t>
         <#if attrs?has_content><#list attrs as name, value> ${name}="${value}"</#list></#if><#t>
     ><#t>
