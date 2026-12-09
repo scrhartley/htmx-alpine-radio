@@ -28,7 +28,7 @@
                 </h1>
                 <div class="mt-2 text-lg">${album.genre} — ${album.yearReleased}</div>
                 <div class="mt-3 flex">
-                    <button type="button" hx-on|click="setCurrentTrack(0, true)" hx-nonce="${nonce()}"
+                    <button type="button" hx-on|click="setCurrentTrack(0, true)" hx-nonce="${nonce}"
                         class="text-pink-700 bg-gray-100 hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-100 font-medium rounded-lg text-lg px-10 py-3 text-center inline-flex items-center dark:focus:ring-gray-500 mr-4">
                         <svg aria-hidden="true" class="w-6 h-6 mr-2 -ml-1 text-pink-700" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path<#rt>
                             ></svg>Play</button><#lt>
@@ -51,7 +51,7 @@
           src="${album.imageUrl}" alt="${album.name}" aria-hidden="true" fetchpriority="high"
           width="400" height="400" class="block rounded-md tag-album-cover relative z-10 bg-white"
           data-view-transition-name="record-${album.id}" />
-        <img hx-nonce="${nonce()}"
+        <img hx-nonce="${nonce}"
           src="<@spring.url '/vinyl-lp-400.webp'/>" width="400" height="400" alt aria-hidden="true"
           :data-is-playing-current-record="q('#player-state').data.isPlaying && String(q('#track-state').data.albumId) === '${album.id}'"
           :class="data.isPlayingCurrentRecord ? 'vinyl-animation-in-spinning' : 'vinyl-animation-in'"
@@ -63,12 +63,12 @@
 <#macro TrackList>
     <ul class="text-xl" aria-label="Tracklist">
         <#list album.tracks as track>
-            <li hx-nonce="${nonce()}" :data-is-current="q('#track-state').data.id === '${track.id}'" class="first-of-type:border-t border-b">
-                <button type="button" hx-nonce="${nonce()}" :aria-current="data.isCurrent"
+            <li hx-nonce="${nonce}" :data-is-current="q('#track-state').data.id === '${track.id}'" class="first-of-type:border-t border-b">
+                <button type="button" hx-nonce="${nonce}" :aria-current="data.isCurrent"
                         hx-on|click="setCurrentTrack(${track?index}, data.isCurrent ? !q('#player-state').data.isPlaying : true)"
                         class="hover:bg-gray-50 focus-visible:ring-2 focus:outline-none focus:ring-black cursor-pointer px-6 py-4 flex basis grow w-full items-center">
-                    <span hx-nonce="${nonce()}" :hidden="data.isCurrent" class="text-gray-500 w-8 mr-2">${track.position}</span>
-                    <span hx-nonce="${nonce()}" :hidden="!data.isCurrent" class="text-gray-500 w-8 mr-2"><@TrackPlayPauseIcon /></span>
+                    <span hx-nonce="${nonce}" :hidden="data.isCurrent" class="text-gray-500 w-8 mr-2">${track.position}</span>
+                    <span hx-nonce="${nonce}" :hidden="!data.isCurrent" class="text-gray-500 w-8 mr-2"><@TrackPlayPauseIcon /></span>
                     <span class="font-medium">${track.title}</span>
                     <span class="text-gray-500 ml-auto">${track.length}</span>
                 </button>
@@ -94,7 +94,7 @@
                 </symbol>
             </@RenderOnce>
             </defs><#rt>
-        <use hx-nonce="${nonce()}" :href="q('#player-state').data.isPlaying ? '#play-icon' : '#pause-icon'"></use></svg><#t>
+        <use hx-nonce="${nonce}" :href="q('#player-state').data.isPlaying ? '#play-icon' : '#pause-icon'"></use></svg><#t>
 </#macro>
 
 
